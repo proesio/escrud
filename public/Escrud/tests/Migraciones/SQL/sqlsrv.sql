@@ -4,7 +4,7 @@
  * @author    Juan Felipe Valencia Murillo  <juanfe0245@gmail.com>
  * @copyright 2020 - presente  Juan Felipe Valencia Murillo
  * @license   https://opensource.org/licenses/MIT  MIT License
- * @version   GIT:  3.0.0
+ * @version   GIT:  4.0.0
  * @link      https://escrud.proes.io
  * @since     Fecha inicio de creación del proyecto  2020-05-31
  */
@@ -14,20 +14,22 @@ drop table if exists usuario;
 
 create table usuarios (
 	id int identity(1, 1) primary key not null,
-	nombres varchar(50),
-	apellidos varchar(50),
-	correo varchar(50),
-	telefono varchar(50),
-	creado_en datetime null,
-	actualizado_en datetime null
+	nombres varchar(255) null,
+	apellidos varchar(255) null,
+	correo varchar(255) null,
+	telefono varchar(20) null,
+	creado_en datetime2 null,
+	actualizado_en datetime2 null,
+	eliminado_en datetime2 null
 );
 
 create table usuario (
 	codigo int identity(1, 1) primary key not null,
-	nombres varchar(50),
-	apellidos varchar(50),
-	correo varchar(50),
-	telefono varchar(50),
-	fecha_creacion datetime null,
-	fecha_actualizacion datetime null
+	nombres varchar(255) null,
+	apellidos varchar(255) null,
+	correo varchar(255) null,
+	telefono varchar(20) null,
+	fecha_creacion datetime2 null,
+	fecha_actualizacion datetime2 null,
+	eliminado_en datetime2 null
 );

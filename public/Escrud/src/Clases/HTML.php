@@ -3,12 +3,12 @@
 /**
  * Este archivo es parte del proyecto Escrud.
  * 
- * PHP versión 8. 
+ * PHP version 8.
  * 
  * @author    Juan Felipe Valencia Murillo  <juanfe0245@gmail.com>
  * @copyright 2020 - presente  Juan Felipe Valencia Murillo
  * @license   https://opensource.org/licenses/MIT  MIT License
- * @version   GIT:  3.0.0
+ * @version   GIT:  4.0.0
  * @link      https://escrud.proes.io
  * @since     Fecha inicio de creación del proyecto  2020-05-31
  */
@@ -16,7 +16,7 @@
 namespace Escrud\Clases;
 
 use Closure;
-use PIPE\Clases\PIPE;
+use PIPE\PIPE;
 use Escrud\Clases\Excepciones\Escrud;
 use function Escrud\Funciones\encriptar;
 use function Escrud\Funciones\obtenerEntorno;

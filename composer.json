@@ -18,8 +18,8 @@
         }
     ],
     "require": {
-        "php": ">=8.1",
-        "proesio/pipe": "^6"
+        "php": ">=8.2",
+        "proesio/pipe": "^7"
     },
     "autoload": {
         "files": [

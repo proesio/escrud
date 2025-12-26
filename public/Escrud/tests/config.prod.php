@@ -5,26 +5,28 @@
  * 
  * Cree una copia de este archivo con el nombre config.php 
  * para sobrescribir la configuración en modo desarrollo.
- * En el directorio ./SQL encontrará las sentencias SQL para
- * crear las tablas por cada controlador.
+ * Ejecute el siguiente comando en la raíz del directorio de pruebas
+ * tests/ para realizar la migración automática: php escrud migrar
+ * En el directorio tests/Migraciones/SQL encontrará las sentencias SQL
+ * para ejecutar la migración de manera manual.
  * 
- * PHP versión 8. 
+ * PHP version 8.
  * 
  * @author    Juan Felipe Valencia Murillo  <juanfe0245@gmail.com>
  * @copyright 2020 - presente  Juan Felipe Valencia Murillo
  * @license   https://opensource.org/licenses/MIT  MIT License
- * @version   GIT:  3.0.0
+ * @version   GIT:  4.0.0
  * @link      https://escrud.proes.io
  * @since     Fecha inicio de creación del proyecto  2020-05-31
  */
 
-require __DIR__.'/../src/inicializador.php';
-require __DIR__.'/funciones.php';
+if (PHP_VERSION_ID >= 80500) {
+    $mysqlOpciones = [Pdo\Mysql::ATTR_LOCAL_INFILE => 1];
+} else {
+    $mysqlOpciones = [PDO::MYSQL_ATTR_LOCAL_INFILE => 1];
+}
 
-use Escrud\Clases\Configuracion;
-use Escrud\Clases\Excepciones\Escrud;
-
-$conexiones = [
+return [
     'mysql' => [
         'BD_CONTROLADOR' => 'mysql',
         'BD_HOST' => 'mysql',
@@ -36,9 +38,7 @@ $conexiones = [
         'IDIOMA' => 'es',
         'ZONA_HORARIA' => 'America/Bogota',
         'COMANDO_INICIAL' => 'set names utf8mb4 collate utf8mb4_unicode_ci',
-        'OPCIONES' => [
-            PDO::MYSQL_ATTR_LOCAL_INFILE => 1
-        ]
+        'OPCIONES' => $mysqlOpciones
     ],
     'pgsql' => [
         'BD_CONTROLADOR' => 'pgsql',
@@ -69,11 +69,3 @@ $conexiones = [
         'ZONA_HORARIA' => 'America/Bogota'
     ]
 ];
-
-try {
-    Configuracion::inicializar($conexiones, 'mysql');
-} catch (Escrud $e) {
-    d($e->getMessage());
-} catch (Exception $e) {
-    d($e->getMessage());
-}
