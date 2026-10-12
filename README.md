@@ -1,6 +1,6 @@
 <p align="center">
     <a href="https://escrud.proes.io" target="_blank">
-        <img src="https://escrud.proes.io/imagenes/escrud-eslogan-transparente.png" width="300" alt="Eslogan Escrud">
+        <img src="https://escrud.proes.io/assets/images/escrud-isologo-eslogan.svg" width="300" alt="Eslogan Escrud">
     </a>
 </p>
 
