@@ -1,0 +1,111 @@
+/**
+ * Este archivo es parte del proyecto Escrud.
+ * 
+ * @author    Juan Felipe Valencia Murillo  <juanfe0245@gmail.com>
+ * @copyright 2020 - presente  Juan Felipe Valencia Murillo
+ * @license   https://opensource.org/licenses/MIT  MIT License
+ * @version   GIT:  5.0.0
+ * @link      https://escrud.proes.io
+ * @since     Fecha inicio de creación del proyecto  2020-05-31
+ */
+
+.escrud-alerta {
+  min-width: 300px;
+  min-height: 48px;
+  position: fixed;
+  right: 15px;
+  bottom: 15px;
+  display: flex;
+  align-items: center;
+  border-radius: 6px;
+  border: 1px solid;
+  z-index: 9999;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  animation: escrud-alerta-entrada .25s ease-out;
+  box-sizing: border-box;
+}
+
+.escrud-alerta .escrud-icono {
+  width: 42px;
+  min-width: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.escrud-alerta .escrud-icono svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.escrud-alerta .escrud-contenido {
+  flex: 1;
+  padding: 12px 5px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.escrud-alerta .escrud-cerrar-alerta {
+  width: 38px;
+  height: 38px;
+  margin: 0 5px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  font-size: 24px;
+  line-height: 1;
+  color: inherit;
+  opacity: .7;
+  cursor: pointer;
+  transition: opacity .2s, background-color .2s;
+}
+
+.escrud-alerta .escrud-cerrar-alerta:hover {
+  opacity: 1;
+  background-color: rgba(0, 0, 0, .08);
+}
+
+.escrud-alerta-exito {
+  background-color: #DDF3E4;
+  border-color: #8BC9A0;
+  color: #176B35;
+}
+
+.escrud-alerta-info {
+  background-color: #DFEDFC;
+  border-color: #91BCEB;
+  color: #15569B;
+}
+
+.escrud-alerta-adv {
+  background-color: #FFF1CC;
+  border-color: #E9C15F;
+  color: #805900;
+}
+
+.escrud-alerta-error {
+  background-color: #FBE1E4;
+  border-color: #E5A0A8;
+  color: #A52232;
+}
+
+@keyframes escrud-alerta-entrada {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

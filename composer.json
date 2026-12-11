@@ -1,7 +1,7 @@
 {
     "name": "proesio/escrud",
     "description": "Escrud - CRUD en Español.",
-    "type": "project",
+    "type": "library",
     "keywords": [
         "escrud",
         "crud",
@@ -18,13 +18,18 @@
         }
     ],
     "require": {
-        "php": ">=8.2",
-        "proesio/pipe": "^7"
+        "php": ">=8.3",
+        "proesio/pipe": "^8"
     },
     "autoload": {
-        "files": [
-            "public/Escrud/src/inicializador.php"
-        ]
+        "psr-4": {
+            "Escrud\\": "src/"
+        }
+    },
+    "scripts": {
+        "escrud-publicar": "Escrud\\Instalador::publicar",
+        "post-install-cmd": ["@escrud-publicar"],
+        "post-update-cmd": ["@escrud-publicar"]
     },
     "minimum-stability": "stable",
     "prefer-stable": true

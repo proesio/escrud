@@ -1,0 +1,429 @@
+/**
+ * Este archivo es parte del proyecto Escrud.
+ * 
+ * @author    Juan Felipe Valencia Murillo  <juanfe0245@gmail.com>
+ * @copyright 2020 - presente  Juan Felipe Valencia Murillo
+ * @license   https://opensource.org/licenses/MIT  MIT License
+ * @version   GIT:  5.0.0
+ * @link      https://escrud.proes.io
+ * @since     Fecha inicio de creación del proyecto  2020-05-31
+ */
+
+:root {
+  --escrud-fondo-color: #ffffff;
+  --escrud-texto-primario: #0f172a;
+  --escrud-texto-secundario: #64748b;
+  --escrud-borde-color: #e2e8f0;
+  --escrud-exito: #28a745;
+  --escrud-exito-hover: #218838;
+  --escrud-info: #2563eb;
+  --escrud-info-hover: #1d4ed8;
+  --escrud-peligro: #dc2626;
+  --escrud-peligro-hover: #b91c1c;
+  --escrud-sombra: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+}
+
+.escrud-contenedor-general * {
+  box-sizing: border-box;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+}
+
+.escrud-contenedor {
+  display: none;
+  width: 100%;
+  padding: 0;
+}
+
+.escrud-contenedor.escrud-activo {
+  display: block;
+}
+
+.escrud-tabla-titulo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--escrud-texto-primario);
+  background-color: var(--escrud-fondo-color);
+  border-top: 1px solid var(--escrud-borde-color);
+  border-left: 1px solid var(--escrud-borde-color);
+  border-right: 1px solid var(--escrud-borde-color);
+  border-top-left-radius: 0.5rem;
+  border-top-right-radius: 0.5rem;
+}
+
+.escrud-tabla-contenedor {
+  width: 100%;
+  background-color: var(--escrud-fondo-color);
+  border: 1px solid var(--escrud-borde-color);
+  border-radius: 0.5rem;
+  box-shadow: var(--escrud-sombra);
+  overflow-x: auto;
+  position: relative;
+}
+
+.escrud-tabla-contenedor {
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+
+.escrud-contenedor-general table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.875rem;
+}
+
+.escrud-contenedor-general th,
+.escrud-contenedor-general td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--escrud-borde-color);
+  white-space: nowrap;
+}
+
+.escrud-contenedor-general th {
+  background-color: var(--escrud-fondo-color);
+  color: var(--escrud-texto-secundario);
+  font-weight: 600;
+}
+
+.escrud-contenedor-general tr:last-child td {
+  border-bottom: none;
+}
+
+.escrud-campo-buscador {
+  width: 100%;
+  min-width: 150px;
+  padding: 0.375rem 0.5rem;
+  font-size: 0.75rem;
+  background-color: #f8fafc;
+  border: 1px solid var(--escrud-borde-color);
+  color: var(--escrud-texto-primario);
+  border-radius: 0.25rem;
+  outline: none;
+}
+
+.escrud-campo-buscador:focus {
+  border-color: var(--escrud-info);
+  background-color: #ffffff;
+}
+
+.escrud-sticky {
+  position: sticky;
+  left: 0;
+  background-color: var(--escrud-fondo-color);
+  z-index: 10;
+  box-shadow: 2px 0 5px -2px rgba(0, 0, 0, 0.05);
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+.escrud-contenedor-general th.escrud-sticky {
+  z-index: 11;
+}
+
+.escrud-btn-icono {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.375rem;
+  border-radius: 0.25rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--escrud-texto-secundario);
+}
+
+.escrud-btn-icono:hover {
+  background-color: var(--escrud-borde-color);
+  color: var(--escrud-texto-primario);
+}
+
+.escrud-btn-icono.escrud-eliminar:hover {
+  color: var(--escrud-peligro);
+}
+
+.escrud-btn-icono.escrud-editar:hover {
+  color: var(--escrud-info);
+}
+
+.escrud-contenedor-general svg {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  stroke-width: 2;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.escrud-checkbox {
+  width: 1rem;
+  height: 1rem;
+  accent-color: var(--escrud-info);
+  cursor: pointer;
+}
+
+.escrud-contenedor-tabla-acciones {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.escrud-btn-nuevo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.375rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  background-color: var(--escrud-exito);
+  color: white;
+  border-radius: 0.25rem;
+  border: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.escrud-btn-nuevo:hover {
+  background-color: var(--escrud-exito-hover);
+}
+
+.escrud-btn-eliminar {
+  display: none;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.375rem 0.6rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  background-color: #fee2e2;
+  color: var(--escrud-peligro);
+  border-radius: 0.25rem;
+  border: 1px solid #fecaca;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.2s ease;
+}
+
+.escrud-btn-eliminar.escrud-activo {
+  display: inline-flex;
+}
+
+.escrud-btn-eliminar:hover {
+  background-color: #fecaca;
+}
+
+.escrud-tabla-cargador-superpuesto {
+  position: absolute;
+  top: 89px;
+  left: 0;
+  width: 100%;
+  bottom: 45px;
+  background-color: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(1px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 20;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.escrud-tabla-cargador-superpuesto.escrud-activo {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.escrud-cargador {
+  width: 36px;
+  height: 36px;
+  border: 3px solid var(--escrud-borde-color);
+  border-top: 3px solid var(--escrud-info);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.escrud-tabla-paginador {
+  position: sticky;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  background-color: var(--escrud-fondo-color);
+  font-size: 0.8125rem;
+  color: var(--escrud-texto-secundario);
+  border-top: 1px solid var(--escrud-borde-color);
+  z-index: 12;
+  gap: 1rem;
+}
+
+.escrud-tabla-paginador-control {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.escrud-paginador-selector {
+  padding: 0.25rem 0.5rem;
+  font-size: 0.8125rem;
+  border: 1px solid var(--escrud-borde-color);
+  border-radius: 0.25rem;
+  background-color: white;
+  color: var(--escrud-texto-primario);
+  outline: none;
+}
+
+@media (max-width: 640px) {
+  .escrud-tabla-paginador {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    text-align: center;
+  }
+
+  .escrud-tabla-paginador-control {
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .escrud-tabla-titulo {
+    flex-direction: column;
+    gap: 0.5rem;
+    align-items: flex-start;
+  }
+}
+
+.escrud-tabla-esqueleto-fila {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--escrud-borde-color);
+  min-height: 52px;
+  white-space: nowrap;
+}
+
+.escrud-tabla-esqueleto-fila:last-of-type {
+  border-bottom: none;
+}
+
+.escrud-tabla-esqueleto-encabezado-fila {
+  background-color: var(--escrud-fondo-color);
+}
+
+.escrud-tabla-esqueleto-celda {
+  padding: 0.75rem 1rem;
+  flex: 1;
+  min-width: 150px;
+  display: flex;
+  align-items: center;
+}
+
+.escrud-tabla-esqueleto-col-acciones {
+  position: sticky;
+  left: 0;
+  background-color: var(--escrud-fondo-color);
+  z-index: 10;
+  min-width: 140px;
+  flex: 0 0 140px;
+  box-shadow: 2px 0 5px -2px rgba(0, 0, 0, 0.05);
+  gap: 0.5rem;
+}
+
+.escrud-tabla-esqueleto-campo-buscador {
+  width: 100%;
+  height: 26px;
+  background-color: #f8fafc;
+  border: 1px solid var(--escrud-borde-color);
+  border-radius: 0.25rem;
+}
+
+@keyframes efecto-pulso {
+  0% {
+    opacity: 0.6;
+  }
+
+  50% {
+    opacity: 0.2;
+  }
+
+  100% {
+    opacity: 0.6;
+  }
+}
+
+.escrud-tabla-esqueleto-caja {
+  background-color: var(--escrud-borde-color);
+  border-radius: 0.25rem;
+  animation: efecto-pulso 1.5s ease-in-out infinite;
+}
+
+.escrud-tabla-esqueleto-checkbox {
+  width: 1rem;
+  height: 1rem;
+}
+
+.escrud-tabla-esqueleto-btn {
+  width: 24px;
+  height: 24px;
+}
+
+.escrud-tabla-esqueleto-btn-nuevo {
+  width: 70px;
+  height: 26px;
+}
+
+.escrud-tabla-esqueleto-texto-corto {
+  width: 45%;
+  height: 14px;
+}
+
+.escrud-tabla-esqueleto-texto-mediano {
+  width: 70%;
+  height: 14px;
+}
+
+.escrud-tabla-esqueleto-texto-largo {
+  width: 85%;
+  height: 14px;
+}
+
+.escrud-tabla-esqueleto-titulo {
+  width: 200px;
+  height: 16px;
+}
+
+.escrud-tabla-esqueleto-paginador-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 0.25rem;
+}
+
+.escrud-tabla-esqueleto-paginador-selector {
+  width: 90px;
+  height: 28px;
+  border-radius: 0.25rem;
+}
+
+.escrud-tabla-esqueleto-paginador-texto {
+  width: 140px;
+  height: 14px;
+}
+
+.escrud-tabla-esqueleto-encabezado-inferior {
+  border-bottom: 2px solid var(--escrud-borde-color);
+}

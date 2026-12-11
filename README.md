@@ -15,12 +15,12 @@
 
 Escrud - CRUD en Español, es una herramienta que genera automáticamente una interfaz para crear, consultar, editar y eliminar registros de una tabla en la base de datos por medio de métodos escritos en español. https://escrud.proes.io
 
-## [Documentación](https://escrud.proes.io/documentacion/4.x/).
+## [Documentación](https://escrud.proes.io/documentacion/5.x/).
 
-- [Instalación](https://escrud.proes.io/documentacion/4.x/instalacion/).
-- [Configuración](https://escrud.proes.io/documentacion/4.x/configuracion/).
-- [Convenciones](https://escrud.proes.io/documentacion/4.x/convenciones/).
-- [Implementación](https://escrud.proes.io/documentacion/4.x/implementacion/).
+- [Instalación](https://escrud.proes.io/documentacion/5.x/instalacion/).
+- [Configuración](https://escrud.proes.io/documentacion/5.x/configuracion/).
+- [Convenciones](https://escrud.proes.io/documentacion/5.x/convenciones/).
+- [Implementación](https://escrud.proes.io/documentacion/5.x/implementacion/).
 
 ## Licencia
 
